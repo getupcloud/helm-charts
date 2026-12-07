@@ -27,7 +27,7 @@ jobs:
       TRACE: ${{ inputs.trace || 'false' }}
     steps:
       - name: Checkout this repository
-        id: checkout-gobuilder
+        id: checkout
         uses: actions/checkout@v5
         with:
           ref: master
@@ -35,7 +35,7 @@ jobs:
         with:
            version: latest
       - name: Test local charts
-        id: build
+        id: test
         run: |-
           ${{ env.TRACE }} && set -x || true
           make test
