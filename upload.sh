@@ -2,4 +2,10 @@
 
 echo Uploading repo to s3://$AWS_S3_BUCKET
 set -x
-aws "$@" s3 sync --exclude .DS_Store repo/ s3://${AWS_S3_BUCKET}/
+
+OPTS=''
+if ! [ -t 0 ]; then
+  OPTS='--no-progress'
+fi
+
+aws "$@" s3 sync ${OPTS} --exclude .DS_Store repo/ s3://${AWS_S3_BUCKET}/

@@ -2,4 +2,10 @@
 
 echo Downloading repo from s3://$AWS_S3_BUCKET
 set -x
-aws "$@" s3 sync s3://${AWS_S3_BUCKET}/ repo/
+
+OPTS=''
+if ! [ -t 0 ]; then
+  OPTS='--no-progress'
+fi
+
+aws "$@" s3 sync ${OPTS} s3://${AWS_S3_BUCKET}/ repo/
