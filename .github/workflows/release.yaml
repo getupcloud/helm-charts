@@ -1,0 +1,46 @@
+name: Update helm repostitory
+run-name: 'Update repository'
+on:
+  schedule:
+    - cron: 0 3 * * *
+      timezone: "America/Sao_Paulo"
+  workflow_dispatch:
+    inputs:
+      trace:
+        description: Set -x on shell steps
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  release:
+    name: Release charts
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_PROFILE: default
+      AWS_S3_BUCKET: charts.getup.io
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TRACE: ${{ inputs.trace || 'false' }}
+    steps:
+      - name: Checkout this repository
+        id: checkout-gobuilder
+        uses: actions/checkout@v5
+        with:
+          ref: master
+      - uses: azure/setup-helm@v5
+        with:
+           version: latest
+      - name: Test local charts
+        id: build
+        run: |-
+          ${{ env.TRACE }} && set -x || true
+          make test
+      - name: Release charts and mirror
+        id: build
+        run: |-
+          ${{ env.TRACE }} && set -x || true
+          make release

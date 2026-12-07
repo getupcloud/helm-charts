@@ -14,12 +14,12 @@ if git status charts | grep /templates/; then
 fi
 
 [ -e .env ] && . .env
-if [ -z "$AWS_PROFILE" ]; then
+if [ ${#AWS_PROFILE} -eq 0  ] && [ ${#AWS_ACCESS_KEY_ID} -eq 0 ] && [ ${#AWS_SECRET_ACCESS_KEY} -eq 0 ]; then
     read -p "AWS profile name: " AWS_PROFILE
 fi
 
 export AWS_PROFILE
 
-./download.sh
-./build.sh "$@"
-./upload.sh
+#./download.sh
+#./build.sh "$@"
+#./upload.sh
