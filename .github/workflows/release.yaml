@@ -2,7 +2,7 @@ name: Update helm repostitory
 run-name: 'Update repository'
 on:
   schedule:
-    - cron: 0 3 * * *
+    - cron: 7 8 * * */7
       timezone: "America/Sao_Paulo"
   workflow_dispatch:
     inputs:
