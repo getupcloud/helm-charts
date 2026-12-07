@@ -34,6 +34,11 @@ jobs:
       - uses: azure/setup-helm@v5
         with:
            version: latest
+      - name: Setup aws cli
+        id: aws-cli
+        run: |-
+          ${{ env.TRACE }} && set -x || true
+          aws configure set region ${AWS_DEFAULT_REGION} --profile ${AWS_PROFILE}
       - name: Test local charts
         id: test
         run: |-
