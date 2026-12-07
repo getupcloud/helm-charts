@@ -30,7 +30,7 @@ jobs:
         id: checkout
         uses: actions/checkout@v5
         with:
-          ref: master
+          ref: main
       - uses: azure/setup-helm@v5
         with:
            version: latest
