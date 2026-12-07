@@ -11,7 +11,11 @@ clean: ## Remove ./repo
 	rm -rf ./repo
 
 # NOTE: build-mirror must run before build-local
-release: check-git download-repo build-mirror build-local upload-repo ## Full build and release
+release: check-git download-repo build-mirror build-local checksum upload-repo ## Full build and release
+
+checksum: ## Build sha512sum in repo/CHECKSUM.txt
+	@echo Checksuming...
+	find repo/ -type f | grep -v ^repo/CHECKSUM.txt | xargs -l sha512sum > repo/CHECKSUM.txt
 
 check-git: ## Check if git has stale files
 	./check.sh
