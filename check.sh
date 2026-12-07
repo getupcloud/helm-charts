@@ -16,7 +16,9 @@ if git status charts | grep /templates/; then
 fi
 
 [ -e .env ] && . .env
-if [ ${#AWS_PROFILE} -eq 0  ] && [ ${#AWS_ACCESS_KEY_ID} -eq 0 ] && [ ${#AWS_SECRET_ACCESS_KEY} -eq 0 ]; then
+if [ -t 0 ] && [ ${#AWS_PROFILE} -eq 0 ]; then
+  read -p "AWS profile name: " export AWS_PROFILE
+elif [ ${#AWS_ACCESS_KEY_ID} -eq 0 ] && [ ${#AWS_SECRET_ACCESS_KEY} -eq 0 ]; then
   echo 'Missing AWS credentials'
   exit 2 #read -p "AWS profile name: " AWS_PROFILE
 fi
